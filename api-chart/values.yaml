@@ -1,0 +1,31 @@
+# Default values for api-chart
+
+replicaCount: 3
+
+image:
+  repository: mon-api
+  tag: "v1"
+  pullPolicy: IfNotPresent
+
+service:
+  type: NodePort
+  port: 5000
+  targetPort: 5000
+  nodePort: 30007
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+persistence:
+  enabled: true
+  existingClaim: api-data-pvc
+  mountPath: /data
+
+# Optionnel : override du nom
+nameOverride: ""
+fullnameOverride: ""
